@@ -4,6 +4,8 @@
 
 A source-corroborated Shafi‘i inheritance calculator with broad ordinary coverage and selected advanced cases.
 
+**Live app:** https://m-ameen-k.github.io/Islamic-Inheritance-Calculator/
+
 The public calculator is functional for cases that pass its whole-case coverage gate. It uses exact `bigint` rational arithmetic, executes only individually admitted production rules, and generates its learning explanation from the same structured calculation result. It is not complete classical Shafi‘i coverage, a scholar certification, or legal authority.
 
 ## V1 scope
@@ -53,6 +55,25 @@ Fractions and monetary apportionment use integer/rational arithmetic; floating p
 
 The interface supports English, Arabic, and Malayalam while preserving the permanent branding `علم الفرائض — Islamic Inheritance Calculator`. Major headings use the project’s bilingual pairing; ordinary controls remain single-language. The result view uses semantic keyboard-operable tabs, live readiness status, labeled progressive lineage controls, and an expandable explanation.
 
+## Run locally
+
+The page loads the prebuilt bundle `js/calculator.js`. To view the app without any build step, serve the repository root with a static file server:
+
+```bash
+git clone https://github.com/m-ameen-k/Islamic-Inheritance-Calculator.git
+cd Islamic-Inheritance-Calculator
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+To change the calculator source in `src/` and build the bundle again, install Node.js and the project dependencies first:
+
+```bash
+npm ci
+npm run build:calculator
+```
+
 ## Development
 
 ```bash
@@ -65,6 +86,27 @@ npm run build:calculator
 
 Corpus changes must follow [Protected rule-corpus maintenance](docs/rule-corpus-maintenance.md). Do not edit production rules without explicit rule IDs and the required admission lifecycle.
 
+## Project structure
+
+```
+index.html             Calculator page markup
+css/style.css          Page styles, layout and themes
+js/app.js              Browser UI logic
+js/data.js             Static data used by the page
+js/calculator.js       Generated browser bundle, built from src/
+js/engine.js           Isolated legacy engine, not loaded by the public calculator
+src/                   TypeScript source: domain, rules, engine, sources, research
+scripts/               Production registry generation and manifest checks
+tests/                 Vitest suites: engine, rules, domain, architecture, UI
+ docs/                  Coverage status, rule admission policy and maintenance guides
+public/, assets/       Icons and static assets
+references/            Source extracts and admission records
+```
+
 ## Disclaimer
 
 This is educational and case-preparation software for its declared Shafi‘i scope. Source corroboration and automated testing reduce implementation risk but do not determine disputed facts, replace a qualified scholar, satisfy local probate law, or authorize distribution of a real estate.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
