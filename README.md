@@ -98,7 +98,7 @@ js/engine.js           Isolated legacy engine, not loaded by the public calculat
 src/                   TypeScript source: domain, rules, engine, sources, research
 scripts/               Production registry generation and manifest checks
 tests/                 Vitest suites: engine, rules, domain, architecture, UI
- docs/                  Coverage status, rule admission policy and maintenance guides
+docs/                  Coverage status, rule admission policy and maintenance guides
 public/, assets/       Icons and static assets
 references/            Source extracts and admission records
 ```
